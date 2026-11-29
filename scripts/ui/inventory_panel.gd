@@ -91,6 +91,9 @@ func _on_responsive_layout(vp: Vector2, is_compact: bool) -> void:
 		_focus_mobile_slot.visible = is_narrow
 		_focus_wide_slot.visible = not is_narrow
 		_focus_pill.size_flags_horizontal = Control.SIZE_EXPAND_FILL if is_narrow else Control.SIZE_SHRINK_CENTER
+		if _focus_pill_lbl != null:
+			_focus_pill_lbl.clip_text = is_narrow
+			_focus_pill_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL if is_narrow else Control.SIZE_SHRINK_BEGIN
 
 	if _mobile_tabs_row != null:
 		_mobile_tabs_row.visible = _is_mobile_layout

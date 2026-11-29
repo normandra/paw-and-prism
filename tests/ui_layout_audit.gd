@@ -27,8 +27,45 @@ func _settle() -> void:
 	await process_frame
 	await process_frame
 
+func _audit_title_screen(main_inst: MainGame, vp_rect: Rect2, is_mob: bool, tag: String) -> void:
+	var ts_overlaps: Array[Control] = [main_inst.title_screen._crest_panel, main_inst.title_screen._bot_panel]
+	var violations: Array[String] = UiLayoutGuard.audit_screen(main_inst.title_screen, vp_rect, tag, ts_overlaps)
+	var crest_r: Rect2 = main_inst.title_screen._crest_panel.get_global_rect()
+	var bot_r: Rect2 = main_inst.title_screen._bot_panel.get_global_rect()
+	var max_bot_h: float = vp_rect.size.y * (0.46 if is_mob else 0.34)
+	if bot_r.size.y > max_bot_h:
+		violations.append("[%s] BottomHeroPanel too tall (%.1fpx > %.1fpx max)" % [tag, bot_r.size.y, max_bot_h])
+	var center_gap: float = bot_r.position.y - crest_r.end.y
+	var min_gap: float = vp_rect.size.y * 0.30
+	if center_gap < min_gap:
+		violations.append("[%s] Title center showcase gap obstructed (%.1fpx < %.1fpx min)" % [tag, center_gap, min_gap])
+	_record(violations, tag)
+
+func _run_cold_boot_check(vp_size: Vector2i, is_mob: bool, tag: String) -> void:
+	var sub_vp: SubViewport = SubViewport.new()
+	sub_vp.name = "ColdBootViewport_" + tag
+	sub_vp.size = vp_size
+	sub_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	sub_vp.gui_embed_subwindows = true
+	root.add_child(sub_vp)
+
+	var packed: PackedScene = load("res://scenes/main.tscn")
+	var main_inst: MainGame = packed.instantiate() as MainGame
+	main_inst._is_mobile_touch = is_mob
+	main_inst._allow_mouse_touch = is_mob
+	sub_vp.add_child(main_inst)
+	await _settle()
+	_audit_title_screen(main_inst, Rect2(Vector2.ZERO, Vector2(vp_size)), is_mob, tag)
+	main_inst.queue_free()
+	sub_vp.queue_free()
+	await _settle()
+
 func _run_audit() -> void:
 	print("=== Paw & Prism Automated Multi-Viewport UI Layout Audit ===")
+
+	# Cold-boot checks BEFORE any SubViewport resize event fires (catches frame-0 anchor/wrap blowups)
+	await _run_cold_boot_check(Vector2i(1280, 720), false, "cold_boot_1280x720/TitleScreen")
+	await _run_cold_boot_check(Vector2i(465, 828), true, "cold_boot_465x828/TitleScreen")
 
 	var sub_vp: SubViewport = SubViewport.new()
 	sub_vp.name = "AuditViewport"
@@ -59,8 +96,7 @@ func _run_audit() -> void:
 		main_inst._enter_title_state()
 		main_inst.title_screen.set_mobile_mode(is_mob)
 		await _settle()
-		var ts_overlaps: Array[Control] = [main_inst.title_screen._crest_panel, main_inst.title_screen._bot_panel]
-		_record(UiLayoutGuard.audit_screen(main_inst.title_screen, vp_rect, vname + "/TitleScreen", ts_overlaps), vname + "/TitleScreen")
+		_audit_title_screen(main_inst, vp_rect, is_mob, vname + "/TitleScreen")
 
 		# 2. HUD Normal Run + 5 Active Cards + 4 Relics + Boss Bar + Banner + Toasts
 		main_inst.start_new_run("shiba")
