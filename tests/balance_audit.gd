@@ -165,12 +165,14 @@ func _run_audit() -> void:
 	print("  Mochi Speed=%.1f | 19:30 Bandit Speed=%.2f (%.0f%% of Mochi)" % [m_spd, late_bandit_spd, (late_bandit_spd / m_spd) * 100.0])
 	_check(late_bandit_spd >= m_spd * 0.90, "Late Bandit >= 90%% of Mochi speed (%.2f vs %.1f)" % [late_bandit_spd, m_spd])
 
+	var est_shop1_gold: float = float(BalanceConfig.STARTING_GOLD) + 20.0 * BalanceConfig.GOLD_DROP_CHANCE * float(BalanceConfig.GOLD_VALUE_ENEMY) + float(BalanceConfig.GOLD_VALUE_CHEST)
 	var est_enemy_gold: float = 950.0 * BalanceConfig.GOLD_DROP_CHANCE * float(BalanceConfig.GOLD_VALUE_ENEMY)
 	var est_elite_gold: float = 14.0 * float(BalanceConfig.GOLD_VALUE_ELITE)
 	var est_boss_gold: float = 3.0 * float(BalanceConfig.GOLD_VALUE_BOSS)
-	var est_chest_gold: float = 12.0 * float(BalanceConfig.GOLD_VALUE_CHEST)
+	var est_chest_gold: float = 13.0 * float(BalanceConfig.GOLD_VALUE_CHEST)
 	var est_total_gold: float = float(BalanceConfig.STARTING_GOLD) + est_enemy_gold + est_elite_gold + est_boss_gold + est_chest_gold
-	print("  6 Caravan Shops (every %.0fs) | Est. 20m Gold Income: ~%.0f G" % [BalanceConfig.SHOP_INTERVAL_SEC, est_total_gold])
+	print("  %d Caravan Shops (first at %.0fs) | Est. Shop #1 Gold: ~%.0f G | Est. 20m Gold Income: ~%.0f G" % [BalanceConfig.SHOP_TIMES.size(), BalanceConfig.SHOP_TIMES[0], est_shop1_gold, est_total_gold])
+	_check(est_shop1_gold >= 75.0, "Est. Round 1 Shop #1 Gold >= 75 G for immediate build choices (got %.0f G)" % est_shop1_gold)
 	_check(est_total_gold >= 1300.0 and est_total_gold <= 2600.0, "Est. 20m Gold budget within [1300, 2600] (got %.0f G)" % est_total_gold)
 
 	if _failures.is_empty():

@@ -181,7 +181,7 @@ func _build_hud() -> void:
 	_cp_h.add_child(_timer_lbl)
 
 	_next_shop_lbl = Label.new()
-	_next_shop_lbl.text = "Shop 1 in 03:00"
+	_next_shop_lbl.text = "Shop 1 in 00:45"
 	_next_shop_lbl.add_theme_font_override("font", UiHelper.get_bold_font())
 	_next_shop_lbl.add_theme_font_size_override("font_size", 13)
 	_next_shop_lbl.add_theme_color_override("font_color", Color(0.54, 0.92, 1.0))

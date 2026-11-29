@@ -147,27 +147,38 @@ static func get_all_boss_ids() -> Array[String]:
 
 static func get_wave_profile(elapsed_sec: float) -> Dictionary:
 	# 20-minute (1200s) difficulty & pool progression (calibrated via tests/balance_audit.gd)
-	if elapsed_sec < 120.0:
+	if elapsed_sec < 50.0:
 		return {
 			"phase_name": "Sunny Meadow",
 			"pool": ["slime_frog", "hedgehog"],
-			"spawn_interval": 0.85,
+			"spawn_interval": 0.78,
 			"batch_size": 3,
 			"hp_scale": 1.0,
 			"dmg_scale": 1.0,
 			"speed_scale": 1.0,
-			"max_active": 48,
+			"max_active": 50,
+		}
+	elif elapsed_sec < 120.0:
+		return {
+			"phase_name": "Sunny Meadow",
+			"pool": ["slime_frog", "hedgehog", "bat_owl"],
+			"spawn_interval": 0.70,
+			"batch_size": 3,
+			"hp_scale": 1.12,
+			"dmg_scale": 1.05,
+			"speed_scale": 1.02,
+			"max_active": 58,
 		}
 	elif elapsed_sec < 260.0:
 		return {
 			"phase_name": "Sunny Meadow",
-			"pool": ["slime_frog", "hedgehog", "bat_owl"],
-			"spawn_interval": 0.72,
-			"batch_size": 3,
-			"hp_scale": 1.25,
-			"dmg_scale": 1.10,
-			"speed_scale": 1.04,
-			"max_active": 68,
+			"pool": ["slime_frog", "hedgehog", "bat_owl", "acorn_boar"],
+			"spawn_interval": 0.64,
+			"batch_size": 4,
+			"hp_scale": 1.32,
+			"dmg_scale": 1.12,
+			"speed_scale": 1.05,
+			"max_active": 72,
 		}
 	elif elapsed_sec < 420.0:
 		return {

@@ -405,7 +405,11 @@ func _input(event: InputEvent) -> void:
 			return
 		if _review_mode and stats != null:
 			if kc == KEY_F7:
-				_open_shop_ui(maxi(1, int(wave_director.elapsed_time) / int(BalanceConfig.SHOP_INTERVAL_SEC)), false)
+				var f7_idx: int = 1
+				for st in BalanceConfig.SHOP_TIMES:
+					if wave_director.elapsed_time >= st:
+						f7_idx += 1
+				_open_shop_ui(mini(f7_idx, BalanceConfig.SHOP_TIMES.size()), false)
 				get_viewport().set_input_as_handled()
 				return
 			elif kc == KEY_F8:

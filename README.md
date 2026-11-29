@@ -1,12 +1,12 @@
 # Paw & Prism (`v3.1`)
 
-A **Vampire Survivors + Brotato Arena + Slay-the-Spire Card-Forging & Relic Shop** roguelite built in **Godot 4.7.2** (`GL Compatibility`) featuring **Mochi the Shiba**, **10 Template Ability Cards**, **24 Permanent Add-on Cards**, **12 Passive Relics**, deterministic **3-minute Caravan Shops**, a compact `56×56m` arena with a live **Minimap**, illustrated vector cards, animated anvil forging, a playable **Card-Forging & Shop Tutorial**, and a **20-minute 3-boss gauntlet**.
+A **Vampire Survivors + Brotato Arena + Slay-the-Spire Card-Forging & Relic Shop** roguelite built in **Godot 4.7.2** (`GL Compatibility`) featuring **Mochi the Shiba**, **10 Template Ability Cards**, **24 Permanent Add-on Cards**, **12 Passive Relics**, **15 Brotato-paced Caravan Shops (~1m rounds)**, a compact `56×56m` arena with a live **Minimap**, illustrated vector cards, animated anvil forging, a playable **Card-Forging & Shop Tutorial**, and a **20-minute 3-boss gauntlet**.
 
 **Play Live on GitHub Pages:** https://normandra.github.io/paw-and-prism/
 
 ## What's New in `v3.1`
 
-- **Deterministic 3-Minute Caravan Shops + Gold Economy:** Critters, Elites, Bosses, and Gold Chests drop **Gold** coins/pouches instead of random card drops. At `03:00`, `06:00`, `09:00`, `12:00`, `15:00`, and `18:00`, all loose Gold magnet-vacuums to Mochi and a **Caravan Shop** opens offering **3 Template Cards**, **4 Add-on Cards**, and **2 Slay-the-Spire Relics** (with Rerolls).
+- **Brotato-Paced Caravan Shops (~1m Rounds) + Gold Economy:** Critters, Elites, Bosses, and Gold Chests (`00:28`, then every `85s`) drop **Gold** instead of random card drops. Starting at `00:45` (followed by `60s -> 75s -> 90s` rounds, deferred safely past active Boss fights), **15 Caravan Shops** open offering **3 Template Cards**, **4 Add-on Cards**, and **2 Slay-the-Spire Relics** (with `15G` base Rerolls).
 - **12 Slay-the-Spire-Style Relics:** Collect permanent passive artifacts (`Golden Acorn`, `Merchant's Bell`, `Prism Dice`, `Masterwork Anvil`, `Meadow Hourglass`, `Endless Honey Jar`, `Swiftwind Feather`, `Prism Mirror`, `Bramble Collar`, `Clover Magnet`, `Ember Lantern`, `Glacier Compass`).
 - **Compact Brotato-Scale Arena + Live Minimap:** Arena resized to `56×56m` (`ArenaBuilder.ARENA_HALF_SIZE = 28.0`) with visible timber perimeter rails and stone lanterns, paired with a live HUD **Minimap** showing terrain, Gold pickups, critters, Elites, Bosses, and Mochi.
 - **Self-Explaining Forged Cards & Animated Anvil Forging:** Every forged Template Card lists both the forged Add-on name/count and its full effect text directly on the card (`"Life Siphon — Hits heal Mochi..."`), mobile deck tabs spell out **`Templates`**, and forging triggers a juicy multi-stage **`ForgeAnimationOverlay`** (flying card arc, anvil impact, shockwave rings, and sparks).

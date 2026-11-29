@@ -11,21 +11,21 @@ Paw & Prism `v3.1` focuses on **Mochi the Shiba** inside a compact `56×56m` Bro
 
 | Hero | Title | HP | Speed | Regen | Crit | Hit i-Frames | Starter Kit |
 |---|---|---|---|---|---|---|---|
-| **Mochi the Shiba** (`shiba`) | Acorn Forgemaster | `110` | `6.7` | `0.25 HP/s` | `8.0%` (`165%`, `E[crit] = 1.052`) | `0.30s` | **Acorn Barrage** (`Uncommon`, `0/2` Forges) + `20 Gold` |
+| **Mochi the Shiba** (`shiba`) | Acorn Forgemaster | `110` | `6.7` | `0.25 HP/s` | `8.0%` (`165%`, `E[crit] = 1.052`) | `0.30s` | **Acorn Barrage** (`Uncommon`, `0/2` Forges) + `35 Gold` |
 
 ---
 
-## 2. Deterministic Caravan Shops, Gold & Card Forging Rules
+## 2. Brotato-Paced Caravan Shops, Gold & Card Forging Rules
 
-1. **Deterministic 3-Minute Caravan Shops:** Instead of random world card drops, enemies and chests drop **Gold**. Every `3:00` (`03:00`, `06:00`, `09:00`, `12:00`, `15:00`, `18:00`), all loose Gold vacuums to Mochi and a Caravan Shop opens with:
+1. **Deterministic Brotato-Paced Caravan Shops (`15` Shops):** Instead of random world card drops, enemies and chests drop **Gold**. Shops open at **`00:45`** (`+60s` early rounds: `01:45, 02:45, 03:45, 04:45, 06:00`; `+75s` mid: `07:30, 08:45, 10:00, 11:15, 12:30`; `+90s` late: `14:15, 15:45, 17:15, 18:45`, deferred safely if a Boss is alive). Each Shop offers:
    - **3 Template Cards** (`45G` Common / `65G` Uncommon / `90G` Rare / `125G` Legendary)
    - **4 Add-on Cards** (`35G` Common / `50G` Uncommon / `70G` Rare / `100G` Legendary)
-   - **2 Unowned Relics** (`65G–110G`) + **Reroll** (`20G + 10G` per reroll in that Shop)
+   - **2 Unowned Relics** (`65G–110G`) + **Reroll** (`15G + 10G` per reroll in that Shop)
 2. **Gold Drop Values (`balance_config.gd`, `loot_manager.gd`):**
-   - Regular Critters: `56%` chance for `2G` (`+1G` chance from `10:00` onward)
-   - Elites: `22G` Pouch + `16 HP` heal
-   - Bosses: `65G` (`3` Gold Pouches) + `40 HP` heal
-   - Periodic Gold Chests (`95s`): `28G` + `20 HP` heal
+   - Regular Critters: `62%` chance for `2G` (`+1G` chance from `10:00` onward)
+   - Elites: `22G` Pouch + `12 HP` heal
+   - Bosses: `65G` (`3` Gold Pouches) + `35 HP` heal
+   - Periodic Gold Chests (first at `00:28`, then every `85s`): `28G` + `20 HP` heal
 3. **Unlimited Active Deck + Focus Scaling (`BalanceConfig.compute_deck_cd_mult`):** Equip freely; active cooldowns scale smoothly with deck size:
 
 | Equipped Template Cards | Cooldown Multiplier | Effective Cast Rate | Role |
@@ -113,7 +113,7 @@ Audited at **T0 Baseline** (Common, `0` forges, `1` equipped card, `E[crit] = 1.
 | `relic_golden_acorn` | **Golden Acorn** | `Uncommon` | `70G` | `+30%` Gold earned from all sources |
 | `relic_feather_boots` | **Swiftwind Feather** | `Uncommon` | `70G` | `+12%` Move Speed & `+50%` Gold magnet radius |
 | `relic_merchant_bell` | **Merchant's Bell** | `Uncommon` | `75G` | `20%` discount on all Shop purchases & Rerolls |
-| `relic_honey_jar` | **Endless Honey Jar** | `Uncommon` | `75G` | `+25 Max HP` & heal `25 HP` on every Shop entry |
+| `relic_honey_jar` | **Endless Honey Jar** | `Uncommon` | `75G` | `+25 Max HP` & heal `15 HP` on every Shop entry |
 | `relic_spiked_collar` | **Bramble Collar** | `Uncommon` | `75G` | `+30 Max HP` & `+0.25s` post-hit invulnerability |
 | `relic_lucky_dice` | **Prism Dice** | `Rare` | `80G` | `+10%` Crit Chance & `+25%` Crit Damage |
 | `relic_ember_lantern` | **Ember Lantern** | `Rare` | `85G` | `+40%` Burn DPS & `+1.5s` Burn duration |

@@ -198,7 +198,7 @@ func recompute() -> void:
 	burn_dur_bonus = 1.5 if has_relic("relic_ember_lantern") else 0.0
 	chilled_vuln_mult = 1.18 if has_relic("relic_frost_compass") else 1.0
 	has_prism_mirror = has_relic("relic_mirror_shard")
-	shop_enter_heal = 25.0 if has_relic("relic_honey_jar") else 0.0
+	shop_enter_heal = 15.0 if has_relic("relic_honey_jar") else 0.0
 
 	if has_relic("relic_lucky_dice"):
 		crit_chance += 10.0

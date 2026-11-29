@@ -87,16 +87,22 @@ const BURN_DURATION: float = 3.0
 const CHILL_DURATION: float = 2.2
 
 # === Shop, Gold & Relic Economy Constants ===
-const SHOP_INTERVAL_SEC: float = 180.0
-const SHOP_COUNT: int = 6
-const STARTING_GOLD: int = 20
-const GOLD_DROP_CHANCE: float = 0.56
+# Snappy Brotato-style ~1-minute pacing (Round 1 = 45s, early +60s, mid +75s, late +90s)
+const SHOP_TIMES: Array[float] = [
+	45.0, 105.0, 165.0, 225.0, 285.0, 360.0,     # Early: 00:45 (+60s rounds), 06:00 Pre-Boss 1
+	450.0, 525.0, 600.0, 675.0, 750.0,           # Mid: 07:30 Post-Boss 1 (+75s), 12:30 Pre-Boss 2
+	855.0, 945.0, 1035.0, 1125.0,                # Late: 14:15 Post-Boss 2 (+90s), 18:45 Pre-Boss 3
+]
+const SHOP_INTERVAL_SEC: float = 60.0
+const SHOP_COUNT: int = 15
+const STARTING_GOLD: int = 35
+const GOLD_DROP_CHANCE: float = 0.62
 const GOLD_VALUE_ENEMY: int = 2
 const GOLD_VALUE_ELITE: int = 22
 const GOLD_VALUE_BOSS: int = 65
 const GOLD_VALUE_CHEST: int = 28
 const GOLD_MAGNET_BASE: float = 3.2
-const SHOP_REROLL_BASE: int = 20
+const SHOP_REROLL_BASE: int = 15
 const SHOP_REROLL_STEP: int = 10
 
 const TEMPLATE_PRICE_BY_RARITY: Dictionary = {

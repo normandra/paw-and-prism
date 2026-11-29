@@ -636,7 +636,7 @@ func _rebuild_collection_grid() -> void:
 	if _active_right_tab == "templates":
 		if _stats.template_inventory.is_empty():
 			var e_tpl: Label = Label.new()
-			e_tpl.text = "No spare Template Cards in collection.\nBuy Template Cards at Caravan Shops every 3 minutes!"
+			e_tpl.text = "No spare Template Cards in collection.\nBuy Template Cards at Caravan Shops (~every 1m)!"
 			e_tpl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			e_tpl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			e_tpl.add_theme_font_size_override("font_size", 14)
@@ -680,7 +680,7 @@ func _rebuild_collection_grid() -> void:
 	else:
 		if _stats.addon_inventory.is_empty():
 			var e_add: Label = Label.new()
-			e_add.text = "No Add-on Cards in pouch.\nVisit Caravan Shops every 3 minutes for Add-ons & Relics!"
+			e_add.text = "No Add-on Cards in pouch.\nVisit Caravan Shops (~every 1m) for Add-ons & Relics!"
 			e_add.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			e_add.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			e_add.add_theme_font_size_override("font_size", 14)

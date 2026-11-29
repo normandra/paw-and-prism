@@ -307,9 +307,9 @@ func _refresh_summary() -> void:
 		return
 	var hdef: Dictionary = HeroDatabase.get_hero("shiba")
 	var controls_hint: String = (
-		"Drag to Move  ·  Shops every 3m  ·  Tap Deck to Forge"
+		"Drag to Move  ·  Caravan Shops ~1m  ·  Tap Deck to Forge"
 		if _is_mobile_mode
-		else "[WASD] Move  ·  Caravan Shops every 3m  ·  [Tab] Deck & Forge  ·  Bosses 06:30 / 13:00 / 19:30"
+		else "[WASD] Move  ·  Caravan Shops ~1m  ·  [Tab] Deck & Forge  ·  Bosses 06:30 / 13:00 / 19:30"
 	)
 	_hero_title_lbl.text = "%s  ·  %s" % [String(hdef["hero_name"]), String(hdef["title"])]
 	_hero_desc_lbl.text = String(hdef["tagline"])

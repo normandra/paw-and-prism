@@ -11,7 +11,7 @@
 
 ## 1. High Concept, Core Pillars & Gameplay Loop
 
-**Pitch:** *Vampire Survivors meets Slay-the-Spire Card Forging & Relic Shops in a compact Brotato-style 3D meadow.* Play as **Mochi the Shiba** (*Acorn Forgemaster*), weave one-handed through 20 minutes of escalating critter swarms inside a tight `56×56m` fenced arena with a live HUD Minimap, collect Gold from slain critters and chests, visit deterministic **Caravan Shops every 3 minutes** to draft **Template Cards**, **Add-on Cards**, and **Slay-the-Spire Relics**, fuse Add-ons permanently onto active cards with juicy anvil-forging animations, and survive 3 telegraphed bosses.
+**Pitch:** *Vampire Survivors meets Slay-the-Spire Card Forging & Relic Shops in a compact Brotato-style 3D meadow.* Play as **Mochi the Shiba** (*Acorn Forgemaster*), weave one-handed through 20 minutes of escalating critter swarms inside a tight `56×56m` fenced arena with a live HUD Minimap, collect Gold from slain critters and chests, visit **15 deterministic Brotato-paced Caravan Shops** (Round 1 at `00:45`, then ~`1m–1.5m` rounds) to draft **Template Cards**, **Add-on Cards**, and **Slay-the-Spire Relics**, fuse Add-ons permanently onto active cards with juicy anvil-forging animations, and survive 3 telegraphed bosses.
 
 ### Core Design Pillars (`v3.1`)
 
@@ -19,7 +19,7 @@
 |---|---|---|
 | **1. Streamlined Single Hero** | Focuses 100% of balance and animation polish on `Mochi the Shiba` (`110 HP`, `6.7 m/s` speed, Acorn Wand) | `scripts/data/hero_database.gd`, `scripts/visuals/chibi_mesh_factory.gd`, `scripts/entities/player_controller.gd` |
 | **2. Slay-the-Spire Card Forging & Relics** | Equip **Template Cards**, permanently forge consumed **Add-on Cards** onto Templates (displaying full explanation text on cards), and collect **12 passive Relics** | `scripts/data/card_database.gd`, `scripts/data/relic_database.gd`, `scripts/models/card_instance.gd`, `scripts/ui/card_widget.gd` |
-| **3. Deterministic 3-Min Caravan Shops** | Combat drops **Gold** instead of random cards; Caravan Shops open deterministically every `180s` (`03:00–18:00`) with Rerolls, `3` Templates, `4` Add-ons, and `2` Relics | `scripts/systems/shop_manager.gd`, `scripts/ui/shop_panel.gd`, `scripts/systems/loot_manager.gd`, `scripts/systems/wave_director.gd` |
+| **3. Brotato-Paced Caravan Shops (~1m Rounds)** | Combat drops **Gold** instead of random cards; **15 Caravan Shops** open deterministically (first at `00:45`, then `60s -> 75s -> 90s` rounds, deferred if a Boss is active) with Rerolls, `3` Templates, `4` Add-ons, and `2` Relics | `scripts/systems/shop_manager.gd`, `scripts/ui/shop_panel.gd`, `scripts/systems/loot_manager.gd`, `scripts/systems/wave_director.gd` |
 | **4. Compact Arena + Live Minimap** | Tight `56×56m` timber-fenced meadow (`ARENA_HALF_SIZE = 28.0`) + real-time HUD **Minimap** tracking Mochi, Critters, Elites, Bosses, Gold, and Chests | `scripts/visuals/arena_builder.gd`, `scripts/ui/minimap_widget.gd`, `scripts/ui/hud_controller.gd` |
 | **5. Anvil Forging & Focus Pruning** | `ForgeAnimationOverlay` animates fusion (`Shockwave + Golden Anvil`) under rarity forge caps (`Common 1..Legendary 4`, `+1` via *Masterwork Anvil*), while the **Deck Focus** curve rewards lean forged decks (`<= 3` cards) | `scripts/ui/forge_animation_overlay.gd`, `scripts/ui/inventory_panel.gd`, `scripts/data/balance_config.gd` |
 
@@ -28,7 +28,7 @@
 ```mermaid
 flowchart LR
     M["Move & Kite in 56x56m Arena"] --> G["Collect Gold Coins, Pouches & Chests"]
-    G --> S["Deterministic Caravan Shop Every 3m (Templates, Add-ons & Relics)"]
+    G --> S["Brotato-Paced Caravan Shop (~1m Rounds, Templates, Add-ons & Relics)"]
     S --> D["Open Card Deck & Forge [Tab]"]
     D --> F["Forge Add-on -> Animated Anvil Fusion (Consumes Add-on, Explains Effect)"]
     F --> M
@@ -85,7 +85,7 @@ Evaluated continuously using the reusable **`fun-playtester`** workflow (`.agent
 
 | Hero | Title | Base HP | Move Speed | HP Regen | Base Crit | Hit Invuln | Contact Radius | Starting Kit |
 |---|---|---:|---:|---:|---|---:|---:|---|
-| **Mochi the Shiba** | *Acorn Forgemaster* | `110.0` | `6.7 m/s` | `0.25 HP/s` | `8.0%` chance / `165.0%` mult (`x1.052` avg) | `0.30s` | `0.68m` | Uncommon `Acorn Barrage` (`0/2` Forges) + `20 Gold` |
+| **Mochi the Shiba** | *Acorn Forgemaster* | `110.0` | `6.7 m/s` | `0.25 HP/s` | `8.0%` chance / `165.0%` mult (`x1.052` avg) | `0.30s` | `0.68m` | Uncommon `Acorn Barrage` (`0/2` Forges) + `35 Gold` |
 
 ### 3.2 Controls & Platform Input
 
@@ -184,7 +184,7 @@ Evaluated continuously using the reusable **`fun-playtester`** workflow (`.agent
 | **Golden Acorn** | Uncommon | `70G` | `+30% Gold` | `+30%` Gold gained from all pickups (additive with Clover Magnet) |
 | **Swiftwind Feather** | Uncommon | `70G` | `+12% Spd & +50% Mag` | `+12%` Move Speed & `1.50×` Gold magnet pull radius |
 | **Merchant's Bell** | Uncommon | `75G` | `20% Discount` | `0.80×` Shop purchase & Reroll prices (minimum `5G`) |
-| **Endless Honey Jar** | Uncommon | `75G` | `+25 HP & Shop Heal` | `+25` Max HP and restores `25 HP` on every Caravan Shop entry (non-tutorial) |
+| **Endless Honey Jar** | Uncommon | `75G` | `+25 HP & +15/Shop` | `+25` Max HP and restores `15 HP` on every Caravan Shop entry (non-tutorial) |
 | **Bramble Collar** | Uncommon | `75G` | `+30 HP & +0.25s iFrame` | `+30` Max HP and `+0.25s` post-hit invulnerability (`0.55s` total) |
 | **Prism Dice** | Rare | `80G` | `+10% Crit` | `+10%` Crit Chance (`18%`) and `+25%` Crit Damage (`190%`) deck-wide |
 | **Ember Lantern** | Rare | `85G` | `+40% Burn & +1.5s` | All Burn effects deal `1.40×` DPS and last `+1.5s` (`4.5s` total) |
@@ -194,18 +194,22 @@ Evaluated continuously using the reusable **`fun-playtester`** workflow (`.agent
 | **Prism Mirror** | Legendary | `110G` | `Every 5th Echoes` | Every `5th` Template Card cast triggers an immediate bonus Echo cast |
 
 ### 4.5 Caravan Shop & Gold Economy (`shop_manager.gd`, `balance_config.gd`, `loot_manager.gd`)
-- **Shop Cadence:** `6` Caravan Shops per 20-minute run at **`03:00, 06:00, 09:00, 12:00, 15:00, 18:00`** (`SHOP_INTERVAL_SEC = 180.0`).
-- **Shelf Stock per Shop:** `2` unowned **Relics** + `3` **Templates** (Slot 0 guaranteed `>= Uncommon` once `elapsed >= 170s`) + `4` **Add-ons** (Slots 0–1 re-roll up to 8 times to bias compatibility toward already-equipped Template tags).
+- **Brotato-Paced Shop Cadence (`15` Shops per 20-Min Run):**
+  - **Early (`0:00–06:00`):** `00:45`, `01:45`, `02:45`, `03:45`, `04:45`, `06:00` (*Pre-Boss 1*, ~`45–60s` rounds).
+  - **Mid (`06:30–12:30`):** `07:30`, `08:45`, `10:00`, `11:15`, `12:30` (*Pre-Boss 2*, `75s` rounds).
+  - **Late (`13:00–19:30`):** `14:15`, `15:45`, `17:15`, `18:45` (*Pre-Boss 3*, `90s` rounds).
+  - Shops never interrupt an active Boss fight — if `active_boss` is alive when a Shop timer hits, the Caravan defers (`Shop N after Boss`) and opens cleanly right after defeating the Boss.
+- **Shelf Stock per Shop:** `2` unowned **Relics** + `3` **Templates** (Slot 0 guaranteed `>= Uncommon` once `elapsed >= 40s`) + `4` **Add-ons** (Slots 0–1 re-roll up to 8 times to bias compatibility toward already-equipped Template tags).
 - **Pricing & Reroll Curve:**
   - Templates: `Common = 45G`, `Uncommon = 65G`, `Rare = 90G`, `Legendary = 125G`.
   - Add-ons: `Common = 35G`, `Uncommon = 50G`, `Rare = 70G`, `Legendary = 100G`.
-  - Reroll Cost: `20G + 10G * reroll_count` (discounted by `Merchant's Bell` `0.80×`).
+  - Reroll Cost: `15G + 10G * reroll_count` (discounted by `Merchant's Bell` `0.80×`).
 - **Time-Scaled Rarity Probabilities (`0:00 -> 20:00`):**
   - **Template Rarity Weights:** `Common` `50% -> 14%` · `Uncommon` `36% -> 34%` · `Rare` `12% -> 36%` · `Legendary` `2% -> 16%`.
   - **Add-on Rarity Bias:** Weighted by `4 - rarity` copies before `45%` run time (`09:00`), flattening to `2 + (rarity % 2)` afterward.
 - **Gold & Healing Income (`balance_config.gd`, `loot_manager.gd`):**
-  - Starting Gold: **`20G`** (`20m` estimated total budget `~1,923G`).
-  - Regular critters: `56%` chance to drop `2G` (`+1G` at `38%` probability from `10:00` onward).
+  - Starting Gold: **`35G`** (Est. Round 1 Shop #1 budget `~88G` with `00:28` Chest; `20m` estimated total budget `~2,080G`).
+  - Regular critters: `62%` chance to drop `2G` (`+1G` at `38%` probability from `10:00` onward).
   - Elites: **`22G`** + **`12.0 HP`** heal · Bosses: **`65G`** (`22+22+21`) + **`35.0 HP`** heal · Gold Chests: **`28G`** + **`20.0 HP`** heal.
   - Pickup Magnet: `3.2m` base radius (`GOLD_MAGNET_BASE`), scaled by Relics. Opening any Shop triggers `collect_all_ground_gold()`.
 
@@ -219,25 +223,26 @@ Evaluated continuously using the reusable **`fun-playtester`** workflow (`.agent
 |---|---|---:|---:|---:|---:|---|---|
 | **Dewdrop Frog** | `slime_frog` | `42.0` | `3.8` | `11.0` | `0.65m` | Straight-line melee chaser (`10 XP` metadata unused in `v3.1`) | `00:00` |
 | **Spiky Hedgehog** | `hedgehog` | `58.0` | `5.2` | `14.0` | `0.65m` | Fast melee runner | `00:00` |
-| **Flap Owl-Bat** | `bat_owl` | `50.0` | `5.8` | `15.0` | `0.68m` | Fastest early chaser (pushes Mochi's cornering speed) | `02:00` |
-| **Tusk Piglet** | `acorn_boar` | `125.0` | `3.9` | `20.0` | `0.85m` | Tanky melee bruiser + Grizzle 50% enrage minion | `04:20` |
+| **Flap Owl-Bat** | `bat_owl` | `50.0` | `5.8` | `15.0` | `0.68m` | Fastest early chaser (pushes Mochi's cornering speed) | `00:50` |
+| **Tusk Piglet** | `acorn_boar` | `125.0` | `3.9` | `20.0` | `0.85m` | Tanky melee bruiser + Grizzle 50% enrage minion | `02:00` |
 | **Gloom Fox** | `gloom_fox` | `84.0` | `4.6` | `18.0` | `0.72m` | **Ranged (`11.5m` stop, `<24m` range):** fires purple bolts every `1.7–2.3s` (`12.5 m/s`, `1.0×` dmg, `0.36m` rad) | `07:00` |
 | **Puff Shroom-Toad** | `shroom_toad` | `105.0` | `3.7` | `19.0` | `0.78m` | **Explodes on death:** `3.2m` telegraph (`0.65s` windup, `1.15×` dmg) | `10:40` |
 | **Bandit Raccoon** | `raccoon_bandit` | `150.0` | `5.2` | `23.0` | `0.80m` | Endgame tanky fast brawler (`6.66 m/s` at `19:30`, `99%` of Mochi's base speed) | `10:40` |
 
 ### 5.2 Shared Combat, Status & Crowd Mechanics
 - **Elites:** Spawn first at **`01:05`** (`_elite_timer = 65s`), then every **`80.0s`**: `3.8×` HP, `1.45×` DMG, `1.16×` Speed, `1.28×` radius/scale.
-- **Gold Loot Chests:** Spawn first at **`00:55`** (`_chest_timer = 55s`), then every **`95.0s`** (`10–18m` from Mochi).
-- **Swarm Surges (`wave_director.gd`):** Trigger at **`04:00, 09:30, 15:30, 18:00`**, bursting `14` extra critters (`12` on Web).
+- **Gold Loot Chests:** Spawn first at **`00:28`** (`_chest_timer = 28s`), then every **`85.0s`** (`10–18m` from Mochi).
+- **Swarm Surges (`wave_director.gd`):** Trigger at **`02:15, 05:15, 09:30, 15:30, 18:00`**, bursting `14` extra critters (`12` on Web).
 - **Knockback & Crowd Separation:** Knockback velocity scales `0.38×` on regular critters, `0.15×` on Elites, `0×` on Bosses. `SpatialGrid.compute_separation` runs on alternate frames per enemy (stopping after `checked > 5`).
 - **Elemental Debuffs:** **Burn** ticks every `0.35s` (`22%` hit dmg DPS over `3.0s`, amplified by `Ember Lantern`); **Chill** slows movement to `0.74×` for `2.2s` (enabling `Frost Shatter` and `Glacier Compass`).
 
-### 5.3 Exact 7-Band Wave Escalation (`EnemyDatabase.get_wave_profile`)
+### 5.3 Exact 8-Band Wave Escalation (`EnemyDatabase.get_wave_profile`)
 
 | Window | Phase Name | Active Enemy Pool | Interval | Batch | HP Scale | DMG Scale | Speed Scale | Max Active *(Web `0.72×`)* |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| `00:00–02:00` | Sunny Meadow | `slime_frog`, `hedgehog` | `0.85s` | `3` | `1.00×` | `1.00×` | `1.00×` | `48` *(`34`)* |
-| `02:00–04:20` | Sunny Meadow | + `bat_owl` | `0.72s` | `3` | `1.25×` | `1.10×` | `1.04×` | `68` *(`48`)* |
+| `00:00–00:50` | Sunny Meadow | `slime_frog`, `hedgehog` | `0.78s` | `3` | `1.00×` | `1.00×` | `1.00×` | `50` *(`36`)* |
+| `00:50–02:00` | Sunny Meadow | `slime_frog`, `hedgehog`, `bat_owl` | `0.70s` | `3` | `1.12×` | `1.05×` | `1.02×` | `58` *(`41`)* |
+| `02:00–04:20` | Sunny Meadow | + `acorn_boar` | `0.64s` | `4` | `1.32×` | `1.12×` | `1.05×` | `72` *(`51`)* |
 | `04:20–07:00` | Sunny Meadow | `hedgehog`, `bat_owl`, `acorn_boar`, `slime_frog` | `0.58s` | `4` | `1.60×` | `1.22×` | `1.08×` | `88` *(`63`)* |
 | `07:00–10:40` | Golden Sunset | `bat_owl`, `acorn_boar`, `gloom_fox`, `hedgehog` | `0.50s` | `4` | `2.15×` | `1.35×` | `1.12×` | `106` *(`76`)* |
 | `10:40–14:00` | Golden Sunset | `acorn_boar`, `gloom_fox`, `raccoon_bandit`, `shroom_toad` | `0.44s` | `5` | `2.80×` | `1.48×` | `1.17×` | `120` *(`86`)* |
@@ -275,7 +280,7 @@ All tuning constants live centrally in `scripts/data/balance_config.gd` and are 
 | **Boss 1 / 2 / 3 TTK Targets** | B1 `[20s, 55s]`, B2 `[30s, 75s]`, B3 Still `[30s, 65s]` | `33.9s` (`Grizzle`), `51.5s` (`Whiskers`), `47.7s` Still (`75.8s` Move, `Bramblehorn`) |
 | **Late Trash Threat & Speed** | `19:30` Bandit TTK `<= 9.0s`, `2–5` hits-to-die, speed `>= 90%` Mochi | `5.1s` TTK, `3` hits (`39.6` dmg), `6.66 m/s` (`99%` of Mochi) |
 | **Boss 3 Telegraph Lethality** | Cross Slam `2`-shots Standard Mochi, `1`-shots Glass Mochi | `93.7` dmg (`2` Standard hits / `1` Glass hit) |
-| **20-Min Gold Shop Budget** | Estimated 20m Gold within `[1300, 2600]` across `6` Shops | `~1,923G` (`20` start + kills + `14` Elites + `3` Bosses + `12` Chests) |
+| **20-Min Gold Shop Budget** | Shop #1 (`00:45`) `>= 75G`; 20m Gold within `[1300, 2600]` across `15` Shops | `~88G` Shop #1; `~2,080G` total (`35` start + kills + `14` Elites + `3` Bosses + `13` Chests) |
 
 ---
 

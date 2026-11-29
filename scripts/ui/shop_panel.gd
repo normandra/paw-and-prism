@@ -188,10 +188,12 @@ func refresh() -> void:
 	_apply_header_mode(vp_size, is_compact, is_narrow)
 
 	if shop_mgr.shop_index > 0:
+		var mm: int = int(_elapsed_sec) / 60
+		var ss: int = int(_elapsed_sec) % 60
 		if is_narrow:
-			_title_lbl.text = "Shop #%d (%02d:00)" % [shop_mgr.shop_index, shop_mgr.shop_index * 3]
+			_title_lbl.text = "Shop #%d (%02d:%02d)" % [shop_mgr.shop_index, mm, ss]
 		else:
-			_title_lbl.text = "Meadow Caravan Shop #%d (%02d:00)" % [shop_mgr.shop_index, shop_mgr.shop_index * 3]
+			_title_lbl.text = "Meadow Caravan Shop #%d (%02d:%02d)" % [shop_mgr.shop_index, mm, ss]
 	else:
 		_title_lbl.text = "Tutorial Shop" if is_narrow else "Meadow Caravan Shop (Tutorial)"
 
@@ -204,6 +206,10 @@ func refresh() -> void:
 	_continue_btn.text = "Continue" if is_compact else "Continue Run [Space]"
 
 	_heal_pill.visible = _honey_heal_amt > 0.0
+	if _honey_heal_amt > 0.0:
+		var hl: Label = _heal_pill.get_child(0) as Label
+		if hl != null:
+			hl.text = "+%d HP Honey Jar" % int(round(_honey_heal_amt))
 	if not _tutorial_hint.is_empty():
 		_hint_lbl.text = _tutorial_hint
 		_hint_lbl.add_theme_color_override("font_color", Color(1.0, 0.90, 0.42))

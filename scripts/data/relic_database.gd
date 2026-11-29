@@ -46,9 +46,9 @@ const RELICS: Dictionary = {
 		"name": "Endless Honey Jar",
 		"rarity": GameEnums.Rarity.UNCOMMON,
 		"cost": 75,
-		"tag": "+25 HP & Shop Heal",
+		"tag": "+25 HP & +15/Shop",
 		"accent": Color(0.98, 0.72, 0.26),
-		"desc": "+25 Max HP and restores 25 HP whenever you enter a Shop.",
+		"desc": "+25 Max HP and restores 15 HP whenever you enter a Shop.",
 	},
 	"relic_feather_boots": {
 		"name": "Swiftwind Feather",

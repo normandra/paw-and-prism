@@ -123,7 +123,7 @@ func _roll_stock(elapsed_sec: float, stats: HeroStats) -> void:
 	# 1. Template Cards Shelf (distinct IDs when possible)
 	var picked_tpls: Array[String] = []
 	for i in range(TEMPLATE_COUNT):
-		var rar: int = CardDatabase.roll_template_rarity(elapsed_sec, _rng, GameEnums.Rarity.UNCOMMON if (i == 0 and elapsed_sec >= 170.0) else -1)
+		var rar: int = CardDatabase.roll_template_rarity(elapsed_sec, _rng, GameEnums.Rarity.UNCOMMON if (i == 0 and elapsed_sec >= 40.0) else -1)
 		var cid: String = CardDatabase.roll_template_id(_rng)
 		for _t in range(6):
 			if not picked_tpls.has(cid):

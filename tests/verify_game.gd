@@ -156,11 +156,12 @@ func _run_all() -> void:
 	_assert(main_inst.state == MainGame.GameState.PLAYING and not main_inst._is_tutorial, "20-Min Run entered PLAYING state cleanly")
 	_assert(main_inst.stats.gold == BalanceConfig.STARTING_GOLD, "Run starts with %d Gold" % BalanceConfig.STARTING_GOLD)
 
-	# Trigger deterministic Shop #1 at t = 180.0s
-	main_inst.wave_director.jump_to_time_for_test(179.9)
+	# Trigger deterministic Shop #1 at t = 45.0s (Brotato-style fast Round 1)
+	main_inst.wave_director.jump_to_time_for_test(BalanceConfig.SHOP_TIMES[0] - 0.1)
 	main_inst.wave_director.step(0.2, main_inst.player.global_position, main_inst.spatial_grid, main_inst.loot_manager)
 	await process_frame
-	_assert(main_inst.state == MainGame.GameState.SHOP and main_inst.shop_panel.visible and main_inst.shop_manager.shop_index == 1, "Deterministic Caravan Shop #1 opened at t=03:00 (180s)")
+	_assert(main_inst.state == MainGame.GameState.SHOP and main_inst.shop_panel.visible and main_inst.shop_manager.shop_index == 1, "Deterministic Caravan Shop #1 opened at t=00:45 (45s)")
+	_assert(main_inst.shop_panel._title_lbl.text.contains("00:45"), "Shop #1 header reflects 00:45 timestamp")
 	_assert(main_inst.shop_manager.template_offers.size() == 3 and main_inst.shop_manager.addon_offers.size() == 4 and main_inst.shop_manager.relic_offers.size() == 2, "Shop #1 stocked 3 Templates, 4 Add-ons, and 2 Unowned Relics")
 	main_inst.stats.add_gold(300)
 	_assert(main_inst.shop_panel.buy_relic_slot(0), "Bought Relic #0 from Caravan Shop")
