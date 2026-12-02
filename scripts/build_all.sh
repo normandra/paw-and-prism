@@ -8,7 +8,7 @@ mkdir -p "$PROJECT_DIR/builds/web" "$PROJECT_DIR/builds/macos" "$PROJECT_DIR/bui
 
 echo "=== Exporting Web ==="
 "$GODOT_BIN" --headless --path "$PROJECT_DIR" --export-release "Web" "$PROJECT_DIR/builds/web/index.html"
-cp "$PROJECT_DIR/build/kill_service_worker.js" "$PROJECT_DIR/builds/web/index.service.worker.js"
+python3 "$PROJECT_DIR/build/finalize_pwa.py" "$PROJECT_DIR/builds/web"
 
 echo "=== Exporting macOS ==="
 "$GODOT_BIN" --headless --path "$PROJECT_DIR" --export-release "macOS" "$PROJECT_DIR/builds/macos/PawAndPrism.zip"

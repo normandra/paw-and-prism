@@ -45,5 +45,5 @@ Requires **Godot 4.7.2** (`GL Compatibility`, export templates installed for `4.
   ```bash
   ./scripts/build_all.sh
   ```
-- **Stripped Web WASM Build & PWA Deploy:** `.github/workflows/web-release.yml` runs `verify_game.gd` + `balance_audit.gd`, builds with cached `web_nothreads_release.zip` (`build/web_custom.py`), and deploys to `gh-pages`.
+- **Installable PWA & Stripped Web WASM Deploy:** `.github/workflows/web-release.yml` runs `verify_game.gd`, `balance_audit.gd`, and `ui_layout_audit.gd`, builds with cached `web_nothreads_release.zip` (`build/web_custom.py`), finalizes an installable standalone PWA (`192×192` + `512×512` maskable icons + Network-First Service Worker via `build/finalize_pwa.py` and `build/pwa_service_worker.js`), and deploys to `gh-pages`.
 - **Android APK Release:** Signed ARM64 portrait builds (`builds/android/PawAndPrism.apk`, preset `Android` in `export_presets.cfg`) are built and uploaded to GitHub Releases via `.github/workflows/android-release.yml`.

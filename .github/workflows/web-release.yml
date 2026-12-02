@@ -84,7 +84,7 @@ jobs:
               f.write(txt)
           PY
           godot --headless --path . --export-release "Web" builds/web/index.html
-          cp build/kill_service_worker.js builds/web/index.service.worker.js
+          python3 build/finalize_pwa.py builds/web
           find builds/web -name '*.import' -delete
           for f in builds/web/*; do
             printf "%-38s raw=%8d  gzip=%8d\n" "$(basename "$f")" "$(wc -c < "$f")" "$(gzip -c -9 "$f" | wc -c)"

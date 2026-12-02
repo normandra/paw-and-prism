@@ -5,7 +5,7 @@
 > **Live Web Build:** https://normandra.github.io/paw-and-prism/  
 > **Repository:** https://github.com/normandra/paw-and-prism  
 > **Related Docs:** [docs/ITEMS_AND_SKILLS.md](https://github.com/normandra/paw-and-prism/blob/main/docs/ITEMS_AND_SKILLS.md) · `.agents/skills/fun-playtester/SKILL.md`  
-> **Target Platforms:** Web (HTML5/WASM stripped via `build/web_custom.py`), Android (`arm64-v8a` Portrait APK), macOS, Windows, Linux
+> **Target Platforms:** Web (Installable standalone HTML5/WASM PWA with Network-First Service Worker `build/pwa_service_worker.js`, stripped via `build/web_custom.py`), Android (`arm64-v8a` Portrait APK), macOS, Windows, Linux
 
 ---
 
@@ -289,7 +289,8 @@ All tuning constants live centrally in `scripts/data/balance_config.gd` and are 
 ### 7.1 Responsive UI & Overflow Prevention
 - **`ResponsiveModal` (`scripts/ui/responsive_modal.gd`):** Base class for `ShopPanel`, `InventoryPanel`, and `EndScreen`, clamping modal size via `MarginContainer` (`ModalBounds`) + clipped `PanelContainer` (`clip_contents = true`) and reacting live to `viewport.size_changed`.
 - **`UiLayoutGuard` (`scripts/ui/ui_layout_guard.gd`) & `tests/ui_layout_audit.gd`:** Audits viewport containment, scroll horizontal fit, minimum `24×24px` interactive targets, and explicit HUD sibling overlap (`Minimap`, Relics row, Boss bar, Tutorial pill, Toast feed) across **6 viewports × 11 screen states = 66 checks** (`360×640`, `465×828`, `465×1007`, `656×875`, `1075×496`, `1280×720`).
-- **Known UI/Web Quirk Backlog:** `ShopPanel` shelf stack vertical overflow on `1280×800` desktop (`MinSize 605×1089`), `InventoryPanel` Focus Pill header shrink competition, transient Title bottom-bar stretch before initial resize, and Godot PWA Service Worker stale caching (`export_presets.cfg`).
+- **Installable Standalone PWA (`build/finalize_pwa.py`, `build/pwa_service_worker.js`):** Web exports install as a standalone PWA (`192×192`, `512×512`, and Android `maskable` icons) using a Network-First + `skipWaiting()` / `clients.claim()` Service Worker so returning players always get fresh builds online while retaining offline fallback.
+- **Known UI/Web Quirk Backlog:** `ShopPanel` shelf stack vertical overflow on `1280×800` desktop (`MinSize 605×1089`) and `InventoryPanel` Focus Pill / Title header shrink polish items tracked for the next gameplay pass.
 
 ### 7.2 Web WASM Safety & CI Release Pipeline
 - **Stripped WASM Constraint:** `build/web_custom.py` compiles with `deprecated = "no"`; static grep checks ensure **`0` occurrences of `Image.create(`** across `scripts/` and `tests/` (always `Image.create_empty(...)`).
